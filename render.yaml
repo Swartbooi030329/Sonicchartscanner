@@ -1,0 +1,16 @@
+# Render.com blueprint — one-click deploy for Sonic.Chart.Scanner
+services:
+  - type: web
+    name: sonic-chart-scanner
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SONIC_PREVIEW
+        value: "off"            # clients must pay R200/week; owner account bypasses
+      # Set these in the Render dashboard (never hardcode secrets):
+      # - key: PAYSTACK_SECRET_KEY   # paystack.com/za → Settings → API Keys (sk_live_...)
+      # - key: PAYSTACK_PLAN_CODE    # Paystack dashboard → Plans → R200 weekly → PLN_xxxx code
+      # - key: OWNER_PASSWORD        # change from the default Zaid2026!

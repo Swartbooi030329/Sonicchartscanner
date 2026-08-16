@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sonic.Chart.Scanner — AI Trading Signals</title>
+<meta name="description" content="Sonic.Chart.Scanner — AI chart scanning for forex, gold, oil, indices and crypto. London / New York / Asia session signals, gap detection, 3 take-profits, 1 stop-loss, limits & stops.">
+<link rel="preconnect" href="data:,">
+<meta name="theme-color" content="#05060f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="sonic-bot.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark"><img src="sonic-bot.png" alt="Sonic AI bot" onerror="this.parentNode.textContent='S'"></div>
+      <div class="brand-text">SONIC<span>.CHART.SCANNER</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#sessions">Sessions</a>
+      <a href="#news">News Events</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#about">About Us</a>
+      <a id="navSupport" href="#" target="_blank" rel="noopener">Support</a>
+    </div>
+    <div class="nav-cta">
+      <span id="whoBox" class="who hidden"></span>
+      <button id="btnInstall" class="btn ghost sm" onclick="installSonic()">📲 Install App</button>
+      <button id="btnSignIn" class="btn ghost sm">Sign In</button>
+      <button id="btnOpenApp" class="btn primary sm">Open Scanner</button>
+      <button id="btnSignOut" class="btn ghost sm hidden">Sign Out</button>
+      <button class="hamburger" id="hamburger" aria-label="menu">☰</button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="mobile-menu hidden">
+    <a href="#features">Features</a><a href="#sessions">Sessions</a>
+    <a href="#news">News Events</a>
+    <a href="#reviews">Reviews</a><a href="#about">About Us</a>
+    <a id="navSupportM" href="#" target="_blank" rel="noopener">WhatsApp Support</a>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="hero-glow g1"></div><div class="hero-glow g2"></div>
+  <div class="hero-inner">
+    <div class="hero-tag"><span class="dot-live"></span> LIVE AI SCANNING · ASIA / LONDON / NEW YORK</div>
+    <h1>SCAN THE MARKETS<br><span class="grad">AT THE SPEED OF SOUND.</span></h1>
+    <p class="hero-sub">
+      Sonic.Chart.Scanner reads forex, gold, oil, indices and crypto charts with institutional-grade AI —
+      full session analysis, gap detection, liquidity sweeps and fair value gaps — then hands you the
+      complete trade plan: <b>entry, 3 take-profits, 1 stop-loss, buy/sell limits and buy/sell stops.</b>
+    </p>
+    <div class="hero-btns">
+      <button class="btn primary lg glow" id="btnHeroStart">Start Scanning — R200/week</button>
+      <a class="btn ghost lg" id="btnHeroWhats" href="#" target="_blank" rel="noopener">WhatsApp Support</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" data-count="2500" data-kfmt="1">0</div><div class="stat-lbl">Traders joined</div></div>
+      <div class="stat"><div class="stat-num" data-count="44">0</div><div class="stat-lbl">Markets scanned</div></div>
+      <div class="stat"><div class="stat-num" data-count="24">0</div><div class="stat-lbl">Hours / day coverage</div></div>
+      <div class="stat"><div class="stat-num" id="statAvg" data-count="0">–</div><div class="stat-lbl">Avg user rating</div></div>
+    </div>
+  </div>
+  <div class="ticker-wrap"><div class="ticker" id="ticker"></div></div>
+</header>
+
+<!-- ===================== FEATURES ===================== -->
+<section class="section" id="features">
+  <h2>ONE PLATFORM. <span class="grad">EVERY SIGNAL.</span></h2>
+  <p class="section-sub">Built for traders in South Africa and beyond. Mobile-friendly — scan anywhere, anytime.</p>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-ic">⚡</div><h3>AI Signal Engine</h3><p>Confluence scoring across trend structure, EMA stacks, RSI momentum, liquidity sweeps and FVGs — with a reason for every call.</p></div>
+    <div class="feat"><div class="feat-ic">🌍</div><h3>Session Signals</h3><p>Asia, London and New York sessions tracked live in SAST. Kill-zone alerts when the daily move is most likely to form.</p></div>
+    <div class="feat"><div class="feat-ic">🕳️</div><h3>Gap Detection</h3><p>Session gaps and fair value gaps mapped automatically — price loves to fill them; Sonic shows you where.</p></div>
+    <div class="feat"><div class="feat-ic">🎯</div><h3>3 Take-Profits / 1 SL</h3><p>Every idea ships with TP1, TP2, TP3 and a single protective stop-loss — R-multiples shown so risk is never a guess.</p></div>
+    <div class="feat"><div class="feat-ic">⏱️</div><h3>Limits &amp; Stops</h3><p>Buy Limit, Sell Limit, Buy Stop and Sell Stop levels on every scan — set the orders, walk away.</p></div>
+    <div class="feat"><div class="feat-ic">📊</div><h3>Every Market</h3><p>Forex majors &amp; crosses, Gold, Silver, WTI &amp; Brent oil, US30, NAS100, S&amp;P 500, Bitcoin, Ethereum &amp; more.</p></div>
+  </div>
+</section>
+
+<!-- ===================== SESSIONS ===================== -->
+<section class="section alt" id="sessions">
+  <h2>KNOW <span class="grad">WHO'S DRIVING</span> THE MARKET</h2>
+  <p class="section-sub">All times shown in South African time (SAST).</p>
+  <div class="sess-next" id="sessNext"></div>
+  <div class="sess-grid" id="sessGrid"></div>
+</section>
+
+<!-- ===================== LIVE NEWS EVENTS ===================== -->
+<section class="section" id="news">
+  <h2>RED-FOLDER <span class="grad">NEWS EVENTS</span></h2>
+  <p class="section-sub">FOMC · NFP · CPI · PPI and every high-impact release — live countdown in SAST. The AI scanner factors these into your signals automatically.</p>
+  <div class="news-next" id="newsNext"></div>
+  <div class="news-grid" id="newsGrid"><div class="tiny dim">Loading live calendar…</div></div>
+  <p class="tiny dim" style="margin-top:16px">⚠️ Rule of the desk: no fresh entries 30 minutes before or after a red-folder release.</p>
+</section>
+
+<!-- ===================== REVIEWS ===================== -->
+<section class="section" id="reviews">
+  <h2>TRADERS <span class="grad">TALK.</span></h2>
+  <p class="section-sub">Real reviews from Sonic members. Members can leave their own after signing in.</p>
+  <div class="stars-big" id="starsBig">★★★★★</div>
+  <div class="rev-summary" id="revSummary"></div>
+  <div class="rev-grid" id="revGrid"></div>
+  <div class="rev-form-wrap">
+    <h3>Leave a review</h3>
+    <p class="tiny">You must be signed in to post a review.</p>
+    <div class="star-picker" id="starPicker">☆☆☆☆☆</div>
+    <textarea id="revText" maxlength="400" placeholder="How has Sonic.Chart.Scanner worked for you?"></textarea>
+    <button class="btn primary" id="btnReview">Post Review</button>
+    <div class="form-msg" id="revMsg"></div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section alt" id="about">
+  <h2>ABOUT <span class="grad">US</span></h2>
+  <div class="about-box">
+    <p><b>Sonic.Chart.Scanner</b> was built by traders, for traders — right here in South Africa. We got tired of
+    flipping between five different tools to answer one question: <i>"what is the chart actually telling me?"</i></p>
+    <p>So we built one platform that does it all: real market data, session awareness for Asia, London and New York,
+    gap tracking, liquidity analysis and a complete trade plan on every single scan — entries, three take-profits,
+    one stop-loss, plus buy/sell limits and stops you can park on your broker and get on with your day.</p>
+    <p>Over <b>2,500 traders</b> have joined the Sonic community. Whether you're running your own account from
+    <b>R200 and up</b>, or managing client funds, our mission is the same: <b>clear signals, honest risk, zero noise.</b></p>
+    <p class="owner-credit">👑 Sonic.Chart.Scanner is built &amp; owned by <b>Zaid_Traders</b> — founder and head developer. All rights reserved.</p>
+    <p class="tiny dim">Sonic.Chart.Scanner provides technical analysis tools and educational content. Trading leveraged
+    products carries risk and signals are not financial advice. Past performance never guarantees future results.</p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="foot-grid">
+    <div>
+      <div class="brand"><div class="brand-mark"><img src="sonic-bot.png" alt="Sonic AI bot" onerror="this.parentNode.textContent='S'"></div><div class="brand-text">SONIC<span>.CHART.SCANNER</span></div></div>
+      <p class="tiny dim">AI chart scanning for forex, metals, oil, indices &amp; crypto. R200/week, cancel anytime.</p>
+    </div>
+    <div>
+      <h4>Platform</h4>
+      <a href="#features">Features</a><a href="#sessions">Sessions</a><a href="#reviews">Reviews</a><a href="#about">About Us</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a id="footWhats" href="#" target="_blank" rel="noopener">WhatsApp: <span id="waNumber">075 395 8316</span></a>
+      <a href="#" id="footSupport2">Subscription help</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <p class="tiny dim">Signals are algorithmic analysis for educational purposes only and do not constitute financial advice. Trading forex/CFDs/crypto involves substantial risk of loss. Never trade money you cannot afford to lose.</p>
+    </div>
+  </div>
+  <div class="foot-bar">© <span id="year"></span> <b>Sonic.Chart.Scanner</b> — All Rights Reserved.<br>
+  👑 Built &amp; Owned by <span class="grad" style="font-weight:900">ZAID_TRADERS</span> · Johannesburg, South Africa</div>
+</footer>
+
+<a class="wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp support">
+  <svg viewBox="0 0 32 32" width="26" height="26" fill="#0b141a"><path d="M16 2C8.3 2 2 8.3 2 16c0 2.5.7 4.9 1.9 7L2 30l7.2-1.9c2 .9 4.2 1.4 6.5 1.4h.3c7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.4c-2 0-3.9-.5-5.6-1.6l-.4-.2-4.3 1.1 1.2-4.1-.3-.4c-1.2-1.8-1.8-3.9-1.8-6C4.8 9.6 9.8 4.6 16 4.6S27.2 9.6 27.2 16 22.2 27.4 16 27.4zm6.2-8.4c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.8.1-2.1-1-3.5-1.9-4.9-4.3-.4-.6.4-.6 1-1.9.1-.3 0-.5 0-.7l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-1 .5-.3.3-1.2 1.1-1.2 2.8s1.3 3.2 1.4 3.4c.2.2 2.5 3.9 6.1 5.4 2.3 1 3.2 1 4.3.9.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.2-.7-.3z"/></svg>
+</a>
+
+<!-- ===================== AUTH MODAL ===================== -->
+<div class="modal hidden" id="authModal">
+  <div class="modal-card">
+    <button class="modal-x" data-close>×</button>
+    <div class="auth-tabs">
+      <button class="atab active" id="tabUp">Sign Up</button>
+      <button class="atab" id="tabIn">Sign In</button>
+    </div>
+    <div id="paneUp">
+      <label>Full name</label><input id="suName" placeholder="e.g. Thabo Mokoena" autocomplete="name">
+      <label>Email or phone number</label><input id="suId" placeholder="you@mail.com or 075 395 8316" autocomplete="username">
+      <label>Password <span class="tiny dim">(min 6 characters)</span></label><input id="suPw" type="password" placeholder="••••••••" autocomplete="new-password">
+      <button class="btn primary full" id="btnSignUp">Create Account</button>
+    </div>
+    <div id="paneIn" class="hidden">
+      <label>Email or phone number</label><input id="siId" placeholder="you@mail.com or 075 395 8316" autocomplete="username">
+      <label>Password</label><input id="siPw" type="password" placeholder="••••••••" autocomplete="current-password">
+      <button class="btn primary full" id="btnDoSignIn">Sign In</button>
+    </div>
+    <div class="form-msg" id="authMsg"></div>
+  </div>
+</div>
+
+<!-- ===================== PAYWALL MODAL ===================== -->
+<div class="modal hidden" id="payModal">
+  <div class="modal-card">
+    <button class="modal-x" data-close>×</button>
+    <h2 class="modal-title">UNLOCK THE <span class="grad">SCANNER</span></h2>
+    <p class="tiny">One flat price. Every market. Every session. Cancel anytime.</p>
+    <div class="price-card">
+      <div class="price"><span class="cur">R</span>200<span class="per">/week</span></div>
+      <ul>
+        <li>✅ Unlimited AI scans — forex, gold, oil, indices, crypto</li>
+        <li>✅ 3 Take-Profits + 1 Stop-Loss on every signal</li>
+        <li>✅ Buy/Sell Limits &amp; Buy/Sell Stops</li>
+        <li>✅ London / New York / Asia session &amp; gap signals</li>
+        <li>✅ WhatsApp support: <b id="waInPrice">075 395 8316</b></li>
+      </ul>
+    </div>
+    <button class="btn primary full glow" id="btnPaystack">💳 Pay R200 — Card / Instant EFT</button>
+    <div class="tiny dim center" style="margin-top:6px">Secure checkout by <b>Paystack</b> · Visa · Mastercard · Instant EFT · billed weekly</div>
+    <div class="eft-box">
+      <div class="eft-title">🏦 Prefer normal EFT / bank transfer?</div>
+      <p class="tiny dim" style="margin:4px 0 10px">Send <b style="color:var(--txt)">R200</b>, WhatsApp us your proof of payment and we activate your week within a few hours — no card needed.</p>
+      <a class="btn ghost full" id="btnEft" href="#" target="_blank" rel="noopener">📲 WhatsApp us to pay by EFT</a>
+    </div>
+    <div class="tiny dim center" style="margin-top:10px">Weekly access · stop whenever you like · need help? WhatsApp <b>075 395 8316</b></div>
+    <div class="form-msg" id="payMsg"></div>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<div class="dash hidden" id="dash">
+  <div class="dash-top">
+    <div class="brand"><div class="brand-mark"><img src="sonic-bot.png" alt="Sonic AI bot" onerror="this.parentNode.textContent='S'"></div><div class="brand-text">SONIC<span>.SCANNER</span></div></div>
+    <div class="sess-strip" id="sessStrip"></div>
+    <div class="dash-top-right">
+      <span class="sub-badge" id="subBadge"></span>
+      <button class="btn ghost sm" id="btnBackHome">Home</button>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <aside class="dash-side">
+      <div class="side-head">MARKETS</div>
+      <div class="tf-row" id="tfRow"></div>
+      <ul class="sym-list" id="symList"></ul>
+      <div class="side-head">TOP SCAN <span class="tiny dim">(15m)</span></div>
+      <ul class="watch-list" id="watchList"><li class="tiny dim">Sign in + subscribe to load…</li></ul>
+      <div class="side-head">🗞️ NEWS ALERTS <span class="tiny dim">(SAST)</span></div>
+      <ul class="news-list" id="newsList"><li class="tiny dim">Loading…</li></ul>
+      <div class="side-head">MY TRADING JOURNAL</div>
+      <button class="btn primary full sm" id="btnJournal">📓 OPEN JOURNAL</button>
+      <div class="journal-mini" id="journalMini"></div>
+
+      <div id="ownerWrap" class="hidden">
+        <div class="side-head" style="color:var(--gold)">👑 OWNER CONSOLE</div>
+        <div class="owner-console">
+          <div class="tiny dim" style="margin-bottom:6px">Activate a client after an EFT / cash payment:</div>
+          <input id="ocId" placeholder="client email or phone">
+          <div class="oc-row">
+            <input id="ocDays" type="number" min="1" max="90" value="7" title="days">
+            <button class="btn primary sm" id="btnOcGrant">ACTIVATE</button>
+          </div>
+          <div class="form-msg" id="ocMsg"></div>
+          <div class="tiny dim" style="margin:8px 0 4px">Client locked out? Reset their password:</div>
+          <div class="oc-row">
+            <input id="ocResetId" placeholder="client email or phone" style="flex:1">
+          </div>
+          <button class="btn ghost sm full" id="btnOcReset" style="margin-top:6px">🔑 RESET CLIENT PASSWORD</button>
+          <div class="form-msg" id="ocResetMsg"></div>
+          <div class="oc-list" id="ocList"></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <div class="chart-head">
+        <div><div class="chart-sym" id="chSym">EUR/USD</div><div class="chart-cat tiny dim" id="chCat">Forex</div></div>
+        <div class="chart-src tiny" id="chSrc"></div>
+        <button class="btn ghost sm" id="btnRefreshChart" title="Refresh live prices">↻</button>
+        <button class="btn primary sm glow" id="btnScan">⚡ RUN AI SCAN</button>
+      </div>
+      <div class="chart-wrap"><canvas id="chart"></canvas><div class="chart-loading hidden" id="chartLoad">SCANNING MARKET…</div></div>
+
+      <div class="scan-out" id="scanOut">
+        <div class="track-row hidden" id="trackRow">
+          <span class="track-label">📓 Log this signal to your journal:</span>
+          <button class="btn primary sm" id="btnTaken">✅ TRADE TAKEN</button>
+          <button class="btn ghost sm" id="btnSkipped">⏭ TRADE NOT TAKEN</button>
+          <span class="track-done tiny hidden" id="trackDone"></span>
+        </div>
+        <div class="verdict hidden" id="verdict">
+          <div class="verdict-left">
+            <div class="dir-badge" id="dirBadge">—</div>
+            <div class="conf"><span id="confNum">0</span>%<small>confidence</small></div>
+          </div>
+          <div class="verdict-mid"><p id="sumText"></p></div>
+          <div class="verdict-right tiny">
+            <div>RSI <b id="vRsi">–</b></div>
+            <div>ATR <b id="vAtr">–</b></div>
+            <div>Session <b id="vSess">–</b></div>
+          </div>
+        </div>
+
+        <div class="plan-grid hidden" id="planGrid">
+          <div class="plan-col">
+            <h4>📋 Trade Plan <span id="planSide" class="pill"></span></h4>
+            <table class="levels" id="planTable"></table>
+            <div class="tiny dim" id="planNote"></div>
+            <button class="btn ghost sm full" id="btnCopyPlan" style="margin-top:10px">📋 COPY TRADE — paste into your broker</button>
+          </div>
+          <div class="plan-col">
+            <h4>⏱️ Pending Orders</h4>
+            <div id="pendList"></div>
+          </div>
+        </div>
+
+        <div class="reasons hidden" id="reasons">
+          <h4>🧠 Why Sonic AI calls it</h4>
+          <ul id="reasonList"></ul>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ===================== JOURNAL MODAL ===================== -->
+<div class="modal hidden" id="journalModal">
+  <div class="modal-card journal-card">
+    <button class="modal-x" data-close>×</button>
+    <h2 class="modal-title">📓 TRADING <span class="grad">JOURNAL</span></h2>
+    <p class="tiny dim">Every signal you log builds your personal win-rate record. <span style="color:var(--grn)">🤖 Auto-tracker is ON</span> — open trades close themselves when live price hits your TP or SL.</p>
+    <div class="j-export-row">
+      <a class="btn primary sm" id="btnXlsx" href="/api/journal/export.xlsx">⬇ Export Excel (tax)</a>
+      <a class="btn ghost sm" id="btnPdf" href="/api/journal/export.pdf">⬇ Export PDF</a>
+    </div>
+    <div class="j-stats" id="jStats"></div>
+    <div class="j-syms tiny" id="jSyms"></div>
+    <div class="j-list" id="jList"></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

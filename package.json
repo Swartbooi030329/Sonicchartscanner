@@ -1,0 +1,15 @@
+{
+  "name": "sonic-chart-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sonic.Chart.Scanner — AI chart scanning platform (forex, commodities, oil, indices, crypto)",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "pdfkit": "^0.19.1"
+  }
+}
